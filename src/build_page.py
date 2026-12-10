@@ -28,8 +28,8 @@ CSV_PATH, MEMO_PATH, OUT_PATH = sys.argv[1:4]
 READINGS_PATH = sys.argv[4] if len(sys.argv) > 4 else None
 rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8-sig")))
 memo = open(MEMO_PATH, encoding="utf-8").read()
-BUILD_DATE = "6 November 2026"
-READINGS_VERSION = "2.1"
+BUILD_DATE = "10 December 2026"
+READINGS_VERSION = "3.0"
 
 
 def esc(s):
@@ -102,7 +102,7 @@ REGION_RULES = [
     (r"^\s*(?:not |no specific|no country)", "Not specific"),
     (r"gaza|palestin|israel|iran\b|syria|turkey|west asia|lebanon|yemen|iraq|united arab emirates", "Middle East"),
     (r"sudan|chad|burundi|uganda|nigeria|africa", "Africa"),
-    (r"colombia|argentina|dominican|latin america|brazil|mexico|jamaica|cuba", "Latin America"),
+    (r"colombia|argentina|dominican|latin america|brazil|mexico|jamaica|cuba|venezuela", "Latin America"),
     (r"cambodia|bangladesh|hong kong|taiwan|india|vietnam|philippines|myanmar|pakistan|sri lanka|malaysia|china|tibet|asia", "Asia"),
     (r"nauru|manus|australia|papua|new zealand|oceania", "Australia and Oceania"),
     (r"canada|united states|mississippi|colorado|north carolina", "North America"),
@@ -524,9 +524,10 @@ LIAR_REST = ("" if not LIAR_Q else
              f", and the remaining {'one' if len(LIAR_Q) == 1 else words(len(LIAR_Q))} ({', '.join(LIAR_Q)}) {'belongs' if len(LIAR_Q) == 1 else 'belong'} to "
              + names(sorted({D[c]['gno'] for c in LIAR_Q}, key=int)))
 
-# The readings state the pattern of the data of version 2.0 (113 cases). Each claim that is not a bare count is
+# The readings state the pattern first found in the data of version 2.0 (113 cases), which version 3.0 (123 cases)
+# still shows. Each claim that is not a bare count is
 # checked below, so that a later round of searching that breaks it stops the build until the prose is rewritten.
-STOP = ("The readings in READINGS describe the pattern of the data of version 2.0. The new data break it, so rewrite the "
+STOP = ("The readings in READINGS describe the pattern of the data of versions 2.0 and 3.0. The new data break it, so rewrite the "
         "readings (and the EV evidence buttons) before rebuilding: ")
 assert regime["1"] == "qualified" and regime["3"] == "unqualified", STOP + "humanitarian communication must be qualified and political communication unqualified: " + str(regime)
 assert regime["4"] == "qualified", STOP + "activist campaigns are no longer in the qualified regime (coding note on regimes)"

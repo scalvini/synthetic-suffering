@@ -73,7 +73,7 @@ ws.auto_filter.ref = ws.dimensions
 cb = wb.create_sheet("Codebook")
 cb["A1"] = "Synthetic Suffering case database: codebook"
 cb["A1"].font = Font(name=FONT, size=12, bold=True)
-cb["A2"] = (f"Version 2.1, 6 November 2026. {len(rows)} cases in {len(fields)} fields, defined as in the search brief of "
+cb["A2"] = (f"Version 3.0, 10 December 2026. {len(rows)} cases in {len(fields)} fields, defined as in the search brief of "
             "26 October 2026; the values in use are counted from the Cases sheet.")
 cb["A2"].font = base
 cb.append([])
